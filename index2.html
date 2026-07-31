@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Pandu!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;0,800;1,400&family=Cinzel+Decorative:wght@700&family=Outfit:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#F4C430;
+    --gold-rich:#E0A800;
+    --sunflower:#FFD54F;
+    --cream:#FFF8E7;
+    --white:#FFFFFF;
+    --charcoal:#2F2F2F;
+    --brown:#5A4632;
+    --sage:#7C8B6B;
+    --olive:#5F6F52;
+    --line:rgba(224,168,0,.4);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background: var(--cream);
+    color:var(--charcoal);
+    font-family:'Poppins', system-ui, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 12% 15%, rgba(255,213,79,.35) 0%, transparent 40%),
+      radial-gradient(circle at 88% 12%, rgba(124,139,107,.18) 0%, transparent 38%),
+      radial-gradient(circle at 85% 88%, rgba(244,196,48,.3) 0%, transparent 42%),
+      radial-gradient(circle at 10% 90%, rgba(95,111,82,.15) 0%, transparent 40%),
+      linear-gradient(160deg,#FFFDF3,#FFF8E7 55%,#FFF3D6);
+    padding:40px 24px;
+    text-align:center;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: radial-gradient(circle at 50% 30%, rgba(244,196,48,.14) 0%, transparent 60%);
+    pointer-events:none;
+  }
+
+  .float-el{
+    position:absolute;
+    pointer-events:none;
+    animation: drift 8s ease-in-out infinite;
+    opacity:.85;
+  }
+  @keyframes drift{
+    0%,100%{ transform: translateY(0) translateX(0) rotate(0deg); }
+    50%{ transform: translateY(-22px) translateX(8px) rotate(12deg); }
+  }
+  .emoji-el{
+    font-size:1.05rem;
+    filter: drop-shadow(0 2px 4px rgba(224,168,0,.25));
+  }
+  .spark{
+    width:4px;height:4px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 0 8px 3px rgba(244,196,48,.7);
+  }
+
+  .eyebrow{
+    position:relative; z-index:2;
+    font-family:'Outfit', sans-serif;
+    font-weight:600;
+    font-size:.72rem;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--gold-rich);
+    margin-bottom:12px;
+  }
+
+  .age-centerpiece{ position:relative; z-index:2; margin-bottom:0; }
+  .age-flourish{
+    font-size:1.1rem;
+    color:var(--gold-rich);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    letter-spacing:.1em;
+  }
+  .age-flourish .fl-line{
+    width:26px; height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold-rich));
+  }
+  .age-flourish .fl-line.right{ transform: scaleX(-1); }
+  .age-number{
+    font-family:'Cinzel Decorative', serif;
+    font-weight:700;
+    font-size:6rem;
+    line-height:1.1;
+    color:#D4A017;
+    text-shadow:
+      0 3px 10px rgba(255,255,255,.8),
+      0 6px 22px rgba(212,160,23,.35);
+  }
+  .age-word{
+    font-family:'Outfit', sans-serif;
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    color:var(--brown);
+    display:block;
+    margin-top:6px;
+    opacity:.85;
+  }
+
+  .headline{
+    position:relative; z-index:2;
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-style:normal;
+    font-size:1.8rem;
+    letter-spacing:2px;
+    margin:20px 0 0;
+    background: linear-gradient(90deg, #E0A800, #FFD54F, #FFF5B5, #D89B00);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .cake-icon{
+    position:relative; z-index:2;
+    font-size:2rem;
+    margin:8px 0 2px;
+    animation:cakeFloat 3s ease-in-out infinite;
+    filter:drop-shadow(0 4px 8px rgba(224,168,0,.3));
+  }
+  @keyframes cakeFloat{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-6px); }
+  }
+
+  .name{
+    position:relative; z-index:2;
+    display:block;
+    font-family:'Great Vibes', cursive;
+    font-weight:400;
+    font-size:4.5rem;
+    line-height:1.3;
+    margin-top:4px;
+    color:#D4A017;
+    text-shadow:
+      0 3px 10px rgba(255,255,255,.8),
+      0 5px 20px rgba(212,160,23,.35);
+  }
+
+  .welcome-note{
+    position:relative; z-index:2;
+    max-width:360px;
+    margin:16px auto 0;
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:1rem;
+    color:var(--brown);
+  }
+
+  .reveal-btn{
+    position:relative; z-index:2;
+    margin-top:28px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background: linear-gradient(135deg,#E8A400,#FFD54F,#FFF3B0);
+    color:#3A2E20;
+    font-family:'Outfit', sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    letter-spacing:1px;
+    padding:16px 30px;
+    border-radius:30px;
+    border:2px solid #C58E00;
+    box-shadow:
+      0 10px 30px rgba(212,160,23,.35),
+      inset 0 1px 0 rgba(255,255,255,.6);
+    cursor:pointer;
+    transition: transform .2s ease, box-shadow .25s ease;
+    animation: btn-breathe 2.2s ease-in-out infinite;
+  }
+  .reveal-btn .arrow{ display:inline-block; animation: arrow-nudge 1.2s ease-in-out infinite; }
+  @keyframes arrow-nudge{ 0%,100%{ transform: translateX(0);} 50%{ transform: translateX(4px);} }
+  @keyframes btn-breathe{
+    0%,100%{ transform:scale(1); box-shadow:0 10px 30px rgba(212,160,23,.35), inset 0 1px 0 rgba(255,255,255,.6); }
+    50%{ transform:scale(1.045); box-shadow:0 14px 38px rgba(212,160,23,.5), inset 0 1px 0 rgba(255,255,255,.7); }
+  }
+  .reveal-btn:active{ transform:scale(.97); }
+
+  .tap-caption{
+    position:relative; z-index:2;
+    margin-top:10px;
+    font-size:.68rem;
+    font-weight:500;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--brown);
+    opacity:.7;
+    transition: opacity .4s ease;
+  }
+
+  .scroll-cue{
+    position:relative; z-index:2;
+    margin-top:16px;
+    color: var(--brown);
+    font-size:.7rem;
+    font-weight:500;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    opacity:.65;
+    animation: cue-bounce 1.8s ease-in-out infinite;
+  }
+  @keyframes cue-bounce{ 0%,100%{ transform:translateY(0); opacity:.5;} 50%{ transform:translateY(6px); opacity:.9;} }
+
+  /* ---------- MAIN (letters section) ---------- */
+  main{
+    max-width:520px;
+    margin:0 auto;
+    padding:56px 20px 40px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    opacity:0;
+    transform: translateY(18px);
+    transition: opacity .7s ease, transform .7s ease;
+    background: var(--cream);
+  }
+  main.visible{ opacity:1; transform:translateY(0); }
+
+  .letters-heading{ text-align:center; margin-bottom:8px; }
+  .letters-heading .divider{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    color: var(--gold-rich); margin-bottom:14px;
+  }
+  .letters-heading .divider::before,
+  .letters-heading .divider::after{
+    content:""; height:1px; width:44px;
+    background: linear-gradient(90deg, transparent, var(--gold-rich));
+  }
+  .letters-heading .divider::after{ transform: scaleX(-1); }
+  .letters-heading h2{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:1.5rem;
+    margin:0 0 6px;
+    color:var(--brown);
+  }
+  .letters-heading p{ font-size:.88rem; color:#8a7960; margin:0; }
+
+  .progress-row{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    margin:22px 0 6px;
+  }
+  .progress-label{
+    font-family:'Outfit', sans-serif;
+    font-size:.72rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase;
+    color:#8a7960;
+  }
+  .tap-hint{
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--gold-rich); margin-bottom:8px; transition: opacity .4s ease;
+  }
+  .tap-hint .pointer{ font-size:1.1rem; animation: point-bounce 1.3s ease-in-out infinite; }
+  @keyframes point-bounce{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(5px);} }
+  .tap-hint.hidden{ opacity:0; height:0; overflow:hidden; margin:0; }
+
+  .gift-track{ display:flex; gap:12px; }
+  .env-icon{
+    position:relative;
+    font-size:1.3rem;
+    filter: grayscale(.35) opacity(.55);
+    animation: env-shake 2.4s ease-in-out infinite;
+    transition: filter .4s ease, transform .4s ease;
+    cursor:pointer;
+  }
+  .env-icon.done{ filter:grayscale(0) opacity(1); transform: scale(1.2); animation:none; }
+  @keyframes env-shake{
+    0%,80%,100%{ transform: rotate(0deg) scale(1); }
+    84%{ transform: rotate(-10deg) scale(1.06); }
+    88%{ transform: rotate(10deg) scale(1.06); }
+    92%{ transform: rotate(-6deg) scale(1.03); }
+    96%{ transform: rotate(0deg) scale(1); }
+  }
+
+  /* ---------- ENVELOPE CARDS ---------- */
+  .card{
+    background:#FFFFFFEE;
+    border:1px solid var(--line);
+    color:#3A2E20;
+    border-radius:14px;
+    cursor:pointer;
+    overflow:hidden;
+    box-shadow:0 12px 32px rgba(180,140,0,.13);
+    transition: border-color .25s ease, box-shadow .25s ease, transform .15s ease;
+    position:relative;
+  }
+  .card:active{ transform:scale(.99); }
+  .card.open{
+    border-color:#D89B00;
+    box-shadow:0 16px 40px rgba(180,140,0,.2);
+  }
+  .card:not(.open){ animation: card-glow 3s ease-in-out infinite; }
+  @keyframes card-glow{
+    0%,100%{ box-shadow:0 12px 32px rgba(180,140,0,.13), 0 0 0 0 rgba(224,168,0,.25); }
+    50%{ box-shadow:0 12px 32px rgba(180,140,0,.13), 0 0 0 5px rgba(224,168,0,0); }
+  }
+
+  .card-head{ display:flex; align-items:center; gap:14px; padding:19px 22px; }
+  .seal-icon{
+    font-size:1.4rem;
+    min-width:28px;
+    text-align:center;
+    transition: transform .35s ease;
+  }
+  .card.open .seal-icon{ transform: scale(1.12) rotate(-6deg); }
+
+  .card-title{
+    flex:1;
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    color:#7A5A00;
+    font-size:1.12rem;
+    letter-spacing:.01em;
+  }
+
+  .tap-badge{
+    font-size:.63rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--gold-rich);
+    opacity:.6;
+    animation: badge-pulse 2.2s ease-in-out infinite;
+  }
+  .card.open .tap-badge{ display:none; }
+  @keyframes badge-pulse{ 0%,100%{ opacity:.45;} 50%{ opacity:.8;} }
+
+  .card-body{
+    max-height:0; opacity:0; padding:0 22px;
+    transition: max-height .45s ease, opacity .35s ease, padding .3s ease;
+    font-size:1.02rem; font-weight:400; font-family:'Playfair Display', serif; font-style:italic;
+    line-height:1.85; color:#4A4A4A;
+  }
+  .card.open .card-body{
+    max-height:260px; opacity:1; padding:0 22px 24px;
+    border-top:1px dashed var(--line); margin-top:2px; padding-top:18px;
+  }
+
+  .hl-rose{ color:#B5451F; font-weight:600; font-style:normal; }
+  .hl-lav{ color:var(--olive); font-weight:600; font-style:normal; }
+  .hl-gold{ color:#D89B00; font-weight:600; font-style:normal; }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    text-align:center;
+    padding:18px 20px 0;
+    background:var(--cream);
+  }
+  .closing-divider{
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    color:var(--gold-rich);
+    font-size:.9rem;
+    margin-bottom:26px;
+  }
+  .closing-divider .cd-line{
+    height:1px; width:60px;
+    background: linear-gradient(90deg, transparent, var(--gold-rich), transparent);
+  }
+  .closing-eyebrow{
+    font-family:'Outfit', sans-serif;
+    font-weight:600;
+    font-size:.72rem;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--gold-rich);
+    margin-bottom:14px;
+  }
+  .closing-headline{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:1.7rem;
+    color:#7A5A00;
+    margin:0 0 18px;
+  }
+  .closing-verse{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:1.08rem;
+    line-height:1.9;
+    color:var(--brown);
+    max-width:340px;
+    margin:0 auto 22px;
+  }
+  .closing-emojis{
+    font-size:1.3rem;
+    letter-spacing:8px;
+    margin-bottom:26px;
+  }
+  footer{ text-align:center; padding:0 20px 70px; background:var(--cream); }
+
+  .confetti{
+    position:fixed; top:-10px; pointer-events:none;
+    animation: fall linear forwards; z-index:6; border-radius:2px;
+  }
+  @keyframes fall{ to{ transform: translateY(112vh) rotate(400deg); opacity:.1; } }
+
+  @media (max-width:400px){
+    .age-number{ font-size:4.6rem; }
+    .name{ font-size:3.2rem; }
+    .headline{ font-size:1.4rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div id="floatField"></div>
+
+  <div class="eyebrow">It's your special day</div>
+
+  <div class="age-centerpiece">
+    <div class="age-flourish"><span class="fl-line"></span><span>✦</span><span class="fl-line right"></span></div>
+    <div class="age-number">18</div>
+    <span class="age-word">Eighteen</span>
+  </div>
+
+  <h1 class="headline">Happy Birthday</h1>
+  <div class="cake-icon">🎂</div>
+  <span class="name">Pandu</span>
+
+  <p class="welcome-note">A few little notes made just for you. I hope they make you smile. ✨</p>
+
+  <div class="reveal-btn" id="revealBtn">
+    <span>🎂 A Few Notes for You</span> <span class="arrow">→</span>
+  </div>
+  <div class="tap-caption" id="tapCaption">tap to open</div>
+
+  <div class="scroll-cue" id="scrollCue">then scroll down ⌄</div>
+</section>
+
+<main id="main">
+  <div class="letters-heading">
+    <div class="divider">✦</div>
+    <h2>Four little letters</h2>
+    <p>Tap any envelope below to open it</p>
+  </div>
+
+  <div class="tap-hint" id="tapHint">
+    <span class="pointer">👆</span>
+    <span>tap an envelope</span>
+  </div>
+  <div class="progress-row">
+    <span class="progress-label" id="progressLabel">🎂 Birthday Surprises · 0 / 4 opened</span>
+    <div class="gift-track" id="giftTrack">
+      <div class="env-icon">✉️</div><div class="env-icon">✉️</div><div class="env-icon">✉️</div><div class="env-icon">✉️</div>
+    </div>
+  </div>
+
+  <div class="card c1">
+    <div class="card-head">
+      <span class="seal-icon r1">🌼</span>
+      <div class="card-title">A wonderful year ahead</div>
+      <span class="tap-badge">tap</span>
+    </div>
+    <div class="card-body">
+      Wishing you a wonderful year ahead filled with <span class="hl-rose">happiness</span>, <span class="hl-gold">success</span>, and so many <span class="hl-lav">great</span> memories.
+    </div>
+  </div>
+
+  <div class="card c2">
+    <div class="card-head">
+      <span class="seal-icon r2">💌</span>
+      <div class="card-title">Your B.Tech journey</div>
+      <span class="tap-badge">tap</span>
+    </div>
+    <div class="card-body">
+      All the very best on your <span class="hl-lav">B.Tech</span> journey! You're going to do great and achieve <span class="hl-rose">amazing</span> things.
+    </div>
+  </div>
+
+  <div class="card c3">
+    <div class="card-head">
+      <span class="seal-icon r3">💛</span>
+      <div class="card-title">Our chats</div>
+      <span class="tap-badge">tap</span>
+    </div>
+    <div class="card-body">
+      <span class="hl-rose">Thank you</span> for spending so much time chatting with me. I really enjoy talking with you — here's to many more <span class="hl-lav">awesome</span> conversations!
+    </div>
+  </div>
+
+  <div class="card c4">
+    <div class="card-head">
+      <span class="seal-icon r4">✨</span>
+      <div class="card-title">Your special day</div>
+      <span class="tap-badge">tap</span>
+    </div>
+    <div class="card-body">
+      Enjoy every moment of your <span class="hl-gold">special</span> day! All the very best for this <span class="hl-lav">exciting</span> new chapter ahead.
+    </div>
+  </div>
+
+  <div class="closing">
+    <div class="closing-divider"><span class="cd-line"></span><span>✦</span><span class="cd-line"></span></div>
+    <div class="closing-eyebrow">With Best Wishes</div>
+    <h3 class="closing-headline">Have an Amazing Birthday!</h3>
+    <p class="closing-verse">May this year bring lots of smiles, beautiful memories, and endless happiness.</p>
+    <div class="closing-emojis">🎂 🎈 🌼 💛 ✨</div>
+    <div class="closing-divider"><span class="cd-line"></span><span>✦</span><span class="cd-line"></span></div>
+  </div>
+
+  <footer>
+    <div style="font-family:'Great Vibes', cursive; font-size:2.2rem; color:#D4A017; margin-top:8px;">🎂 Happy Birthday, Pandu 🎈</div>
+  </footer>
+</main>
+
+<script>
+  const floatField = document.getElementById('floatField');
+  // cake kept rare — appears roughly 1 in 10 floating decorations
+  const emojis = ['✨','🌼','🍃','✨','🌼','🍃','✨','🌼','🍃','🎂'];
+  const kinds = [
+    ()=>{ const el=document.createElement('div'); el.className='float-el emoji-el'; el.textContent = emojis[Math.floor(Math.random()*emojis.length)]; return el; },
+    ()=>{ const el=document.createElement('div'); el.className='float-el spark'; return el; },
+  ];
+  for(let i=0;i<20;i++){
+    const el = kinds[i % kinds.length]();
+    el.style.left = (Math.random()*90 + 3) + '%';
+    el.style.top = (Math.random()*70 + 6) + '%';
+    el.style.animationDelay = (Math.random()*6) + 's';
+    el.style.animationDuration = (6 + Math.random()*4) + 's';
+    floatField.appendChild(el);
+  }
+
+  const confettiColors = ["#F4C430","#E0A800","#FFD54F","#FFFFFF","#7C8B6B"];
+  function burst(x, count=16){
+    for(let i=0;i<count;i++){
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      const size = 6 + Math.random()*6;
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.background = confettiColors[Math.floor(Math.random()*confettiColors.length)];
+      el.style.left = (x + (Math.random()*140-70)) + 'px';
+      el.style.animationDuration = (1.6 + Math.random()*1.4) + 's';
+      document.body.appendChild(el);
+      setTimeout(()=> el.remove(), 3300);
+    }
+  }
+
+  const revealBtn = document.getElementById('revealBtn');
+  const mainEl = document.getElementById('main');
+  const scrollCue = document.getElementById('scrollCue');
+  let revealed = false;
+
+  revealBtn.addEventListener('click', () => {
+    burst(window.innerWidth/2, 30);
+    if(!revealed){
+      revealed = true;
+      mainEl.classList.add('visible');
+      setTimeout(() => {
+        mainEl.scrollIntoView({ behavior:'smooth', block:'start' });
+      }, 250);
+      revealBtn.querySelector('span').textContent = 'Notes Waiting Below';
+      scrollCue.style.opacity = '0';
+      document.getElementById('tapCaption').style.opacity = '0';
+      revealBtn.style.animation = 'none';
+    }
+  });
+
+  const cards = document.querySelectorAll('.card');
+  const giftIcons = document.querySelectorAll('.env-icon');
+  const progressLabel = document.getElementById('progressLabel');
+  const tapHint = document.getElementById('tapHint');
+  const opened = new Set();
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      const wasOpen = card.classList.contains('open');
+      card.classList.toggle('open');
+
+      if(!wasOpen){
+        opened.add(idx);
+        tapHint.classList.add('hidden');
+        const rect = card.getBoundingClientRect();
+        burst(rect.left + rect.width/2);
+        giftIcons[idx].textContent = '💌';
+      } else {
+        opened.delete(idx);
+        giftIcons[idx].textContent = '✉️';
+      }
+
+      giftIcons.forEach((g, i) => {
+        if(opened.has(i)) g.classList.add('done');
+        else g.classList.remove('done');
+      });
+      progressLabel.textContent = '🎂 Birthday Surprises · ' + opened.size + ' / 4 opened';
+
+      if(opened.size === cards.length){
+        burst(window.innerWidth/2, 34);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
